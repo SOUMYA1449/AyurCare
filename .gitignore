@@ -1,0 +1,7 @@
+target/
+uploads/
+.settings/
+.project
+.classpath
+.factorypath
+*.log

@@ -1,0 +1,169 @@
+:root {
+  --green: #244f3d;
+  --ink: #20352b;
+  --muted: #718077;
+  --line: #e5e9e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #fff;
+  margin: 0;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(255, 255, 255, 0.96);
+  padding: 17px 0;
+  border-bottom: 1px solid #edf0ea;
+}
+
+.navbar-brand {
+  font-size: 1.45rem;
+  font-weight: 750;
+  color: var(--green) !important;
+  letter-spacing: -0.6px;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8efe5;
+  color: var(--green);
+  font-size: 18px;
+  margin-right: 5px;
+}
+
+.nav-link {
+  font-size: 0.94rem;
+  font-weight: 550;
+  color: #405349;
+}
+
+/* Buttons & Inputs */
+.btn-green {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  padding: 11px 19px;
+  font-weight: 600;
+}
+
+.btn-green:hover {
+  background: #183c2d;
+  color: #fff;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.text-link {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.form-control {
+  padding: 12px 13px;
+  border-color: #dfe5dd;
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  border-color: #789b7d;
+  box-shadow: 0 0 0 0.2rem #789b7d24;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.form-check-input:checked {
+  background-color: var(--green);
+  border-color: var(--green);
+}
+
+/* Split Sign In Layout */
+.signin-shell {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.signin-side {
+  background:
+    linear-gradient(160deg, rgba(36, 79, 61, 0.92), rgba(24, 54, 42, 0.96)),
+    url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+  color: #f4f6f1;
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.signin-side h2 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  font-weight: 600;
+  max-width: 420px;
+}
+
+.signin-side p {
+  color: rgba(244, 246, 241, 0.8);
+  max-width: 400px;
+  line-height: 1.7;
+}
+
+.clinic-meta {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 20px;
+  font-size: 0.88rem;
+  color: rgba(244, 246, 241, 0.78);
+}
+
+.signin-main {
+  background: #f9faf7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.signin-box {
+  width: 100%;
+  max-width: 420px;
+}
+
+.signin-box h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 991px) {
+  .signin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-side {
+    display: none;
+  }
+}
