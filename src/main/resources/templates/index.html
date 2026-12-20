@@ -248,10 +248,67 @@
 
   <!-- Footer -->
   <footer class="ayur-footer">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
-      <a th:replace="~{fragments/brand :: logo('/')}"></a>
-      <span class="small">&copy; 2026 AyurCare. All rights reserved.</span>
-      <span class="small opacity-75">This website does not provide emergency medical care.</span>
+    <div class="container">
+      <div class="row g-4 g-lg-5 pb-4">
+        <!-- Brand Column -->
+        <div class="col-12 col-lg-4">
+          <a th:replace="~{fragments/brand :: logo('/')}"></a>
+          <p class="ayur-footer-tagline mt-3 mb-3">
+            Thoughtful Ayurvedic wellness consultations tailored to your health concerns, daily routine, and prescriptions.
+          </p>
+          <div class="ayur-footer-hours">
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <span>Mon &ndash; Sat &bull; 9:00 AM &ndash; 7:00 PM IST</span>
+          </div>
+        </div>
+
+        <!-- Quick Links Column -->
+        <div class="col-12 col-md-4 col-lg-3">
+          <h6 class="ayur-footer-heading">Explore</h6>
+          <ul class="ayur-footer-links list-unstyled mb-0">
+            <li><a href="/">Home</a></li>
+            <li><a href="/consult.html">Book Consultation</a></li>
+            <li><a href="/signin">Sign In</a></li>
+            <li><a href="/signup">Create Account</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div class="col-12 col-md-8 col-lg-5">
+          <h6 class="ayur-footer-heading">Contact Us</h6>
+          <ul class="ayur-footer-contact list-unstyled mb-0">
+            <li>
+              <span class="ayur-footer-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+              <div>
+                <small>Email</small>
+                <a href="mailto:care@ayurcare.in">care@ayurcare.in</a>
+              </div>
+            </li>
+            <li>
+              <span class="ayur-footer-icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
+              <div>
+                <small>Phone</small>
+                <a href="tel:+919876543210">+91 98765 43210</a>
+              </div>
+            </li>
+            <li>
+              <span class="ayur-footer-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+              <div>
+                <small>Clinic</small>
+                <span>Ghansoli 400710</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ayur-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 pt-4">
+        <span class="small">&copy; 2026 AyurCare. All rights reserved.</span>
+        <span class="ayur-footer-note">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          This website does not provide emergency medical care.
+        </span>
+      </div>
     </div>
   </footer>
 

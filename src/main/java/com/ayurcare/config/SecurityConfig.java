@@ -73,8 +73,20 @@ public class SecurityConfig {
                 .requestMatchers("/admin", "/admin/**", "/api/consultations/**").hasRole("ADMIN")
                 .anyRequest().permitAll()
             )
+            .logout(logout -> logout
+                .logoutUrl("/signout")
+                .invalidateHttpSession(true)
+                .clearAuthentication(true)
+                .deleteCookies("JSESSIONID")
+                .logoutSuccessUrl("/signin")
+            )
             .exceptionHandling(e -> e
-                .authenticationEntryPoint((request, response, ex) -> response.sendRedirect("/signin"))
+                .authenticationEntryPoint((request, response, ex) -> {
+                    boolean sessionExpired = request.getRequestedSessionId() != null
+                            && !request.isRequestedSessionIdValid();
+                    String target = sessionExpired ? "/signin?expired=true" : "/signin";
+                    response.sendRedirect(request.getContextPath() + target);
+                })
                 .accessDeniedHandler((request, response, ex) -> response.sendRedirect("/"))
             )
             .formLogin(f -> f.disable())

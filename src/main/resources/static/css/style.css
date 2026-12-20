@@ -158,7 +158,12 @@ body {
   font-weight: 600;
   white-space: nowrap;
 }
-
+.form-panel .alert-warning,
+.signin-box .alert-warning {
+  background: #fdf6e7;
+  border: 1px solid #edd39c;
+  color: #705012;
+}
 /* =========================================================
    Shared Buttons & Utilities
    ========================================================= */
@@ -636,11 +641,171 @@ body {
   color: #ffffff;
 }
 
+/* =========================================================
+   Dark Forest Footer (All Devices Responsive)
+   ========================================================= */
 .ayur-footer {
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--muted);
+  position: relative;
+  padding: 3.75rem 0 1.75rem;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(50, 196, 124, 0.14) 0%, transparent 40%),
+    linear-gradient(160deg, #163d33 0%, #0d261f 100%);
+  border-top: 3px solid var(--gold);
+  color: rgba(244, 248, 243, 0.78);
+}
+
+/* Override dark green brand text so logo reads crisp on dark footer */
+.ayur-footer .ayur-brand {
+  color: #f4f8f3 !important;
+}
+
+.ayur-footer .ayur-brand:hover {
+  color: var(--mint) !important;
+}
+
+.ayur-footer .ayur-brand-badge {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.ayur-footer-tagline {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-width: 310px;
+  color: rgba(244, 248, 243, 0.72);
+}
+
+.ayur-footer-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #e8f3ec;
+}
+
+.ayur-footer-hours i {
+  color: #e6bf7a;
+  flex-shrink: 0;
+}
+
+.ayur-footer-heading {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e6bf7a;
+  margin-bottom: 1rem;
+}
+
+.ayur-footer-links {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ayur-footer-links a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: rgba(244, 248, 243, 0.82);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ayur-footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.ayur-footer-contact {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ayur-footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.ayur-footer-contact > li > div {
+  min-width: 0;
+}
+
+.ayur-footer-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e6bf7a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.ayur-footer-contact small {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(244, 248, 243, 0.56);
+  margin-bottom: 0.1rem;
+}
+
+.ayur-footer-contact a,
+.ayur-footer-contact div > span {
+  font-size: 0.9rem;
+  color: #f4f8f3;
+  text-decoration: none;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ayur-footer-contact a:hover {
+  color: var(--mint);
+  text-decoration: underline;
+}
+
+.ayur-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(244, 248, 243, 0.65);
+}
+
+.ayur-footer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(200, 148, 70, 0.12);
+  border: 1px solid rgba(200, 148, 70, 0.28);
+  color: #f0d7a6;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.ayur-footer-note i {
+  flex-shrink: 0;
+}
+
+/* Mobile & narrow phones */
+@media (max-width: 575.98px) {
+  .ayur-footer {
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .ayur-footer-hours,
+  .ayur-footer-note {
+    border-radius: 12px;
+  }
 }
 
 /* =========================================================

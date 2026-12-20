@@ -52,6 +52,10 @@
              class="alert alert-success d-block" role="alert"></div>
         <div th:if="${errorMessage}" th:text="${errorMessage}"
              class="alert alert-danger d-block" role="alert"></div>
+        <div th:if="${param.expired}" class="alert alert-warning d-block" role="alert">
+          <i class="bi bi-clock-history me-1"></i>
+          Your session expired due to inactivity. Please sign in again.
+        </div>
 
         <form action="/signin" method="post">
           <div class="mb-3">
