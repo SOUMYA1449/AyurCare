@@ -5,6 +5,7 @@ import com.ayurcare.entity.User;
 import com.ayurcare.repository.ConsultationRepository;
 import com.ayurcare.repository.UserRepository;
 import com.ayurcare.service.FileStorageService;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,9 +26,7 @@ public class ConsultationController {
         this.users = users;
         this.consultations = consultations;
         this.storage = storage;
-        
     }
-    
 
     @PostMapping("/consult")
     public String submit(@RequestParam String patientName,
@@ -79,7 +78,13 @@ public class ConsultationController {
         }
 
         try {
-            User user = users.findByEmail(authentication.getName()).orElseThrow();
+            User user = null;
+            if (authentication != null
+                    && authentication.isAuthenticated()
+                    && !(authentication instanceof AnonymousAuthenticationToken)) {
+                user = users.findByEmail(authentication.getName()).orElse(null);
+            }
+
             FileStorageService.StoredFile stored = storage.store(prescription);
 
             Consultation item = consultations.save(new Consultation(
@@ -94,7 +99,8 @@ public class ConsultationController {
                     stored.storedName()
             ));
 
-            System.out.println("[CONSULT] saved id=" + item.getId() + " for user=" + user.getEmail());
+            System.out.println("[CONSULT] saved id=" + item.getId()
+                    + " for user=" + (user != null ? user.getEmail() : "GUEST"));
 
             redirectAttributes.addFlashAttribute(
                     "successMessage",

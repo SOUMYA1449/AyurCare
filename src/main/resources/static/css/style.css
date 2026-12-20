@@ -1,10 +1,17 @@
+/* =========================================================
+   AyurCare Design Tokens & Global Reset
+   ========================================================= */
 :root {
-  --green: #244f3d;
-  --green2: #376c51;
-  --cream: #f7f6ef;
-  --ink: #20352b;
-  --muted: #718077;
-  --line: #e5e9e2;
+  --green: #1b4b3f;
+  --green-dark: #143a31;
+  --green-mid: #2f6b5a;
+  --soft-bg: #eef7ec;
+  --mint: #d7eccf;
+  --cream: #fafaf6;
+  --gold: #c89446;
+  --ink: #1a2923;
+  --muted: #52665e;
+  --line: #dce7de;
 }
 
 *,
@@ -13,365 +20,232 @@
   box-sizing: border-box;
 }
 
+/* Prevents horizontal jump between short pages and tall pages */
 html {
-  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: var(--cream);
   margin: 0;
-  overflow-x: hidden;
+}
+
+/* =========================================================
+   Pixel-Locked Global Navbar & Brand (identical on all pages)
+   ========================================================= */
+.ayur-global-nav {
+  min-height: 73px; /* 72px inner + 1px bottom border */
+  padding: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+ 
+}
+
+.ayur-global-nav > .container {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 992px) {
+  .ayur-global-nav > .container {
+    height: 72px;
+    padding-top: 0;
+    padding-bottom: 0;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ayur-global-nav > .container {
+    padding-top: 18px;
+    padding-bottom: 18px; /* 18 + 36px logo + 18 = 72px exact */
+    flex-wrap: wrap;
+  }
+
+  .ayur-global-nav .navbar-collapse {
+    padding-top: 14px;
+  }
+}
+
+/* Shared brand lockup (used in navbar & footer) */
+
+
+.ayur-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.3px;
+  color: var(--green) !important;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
   -webkit-font-smoothing: antialiased;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+.ayur-brand:hover {
+  color: var(--green-dark) !important;
 }
 
-/* Navbar */
-.navbar {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  padding: 15px 0;
-  border-bottom: 1px solid #edf0ea;
-}
-
-.navbar-brand {
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
-  font-weight: 750;
-  color: var(--green) !important;
-  letter-spacing: -0.6px;
+.ayur-brand-badge {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--green);
+  color: #f4fbf6;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.ayur-brand-badge i {
+  display: block;
+  line-height: 1;
+}
+
+.ayur-brand-text {
+  display: block;
+  line-height: 1;
+}
+
+.ayur-global-nav .nav-link {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: color 0.2s ease;
+}
+
+.ayur-global-nav .nav-link:hover,
+.ayur-global-nav .nav-link.active {
+  color: var(--green);
+}
+
+.ayur-global-nav .navbar-toggler {
+  height: 36px;
+  padding: 4px 8px;
+  
   align-items: center;
 }
 
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #e8efe5;
-  color: var(--green);
-  font-size: 18px;
-  margin-right: 7px;
-  flex-shrink: 0;
-}
-
-.nav-link {
-  font-size: 0.94rem;
-  font-weight: 550;
-  color: #405349;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--green);
-}
-
-/* Buttons */
-.btn-green {
-  background: var(--green);
-  color: #fff;
-  border: 1px solid var(--green);
-  border-radius: 8px;
-  padding: 11px 19px;
+.ayur-login-link {
+  text-decoration: none;
   font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  color: var(--green);
 }
 
-.btn-green:hover {
-  background: #183c2d;
-  border-color: #183c2d;
-  color: #fff;
+.ayur-user-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--soft-bg);
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Shared Buttons & Utilities
+   ========================================================= */
+.btn-green {
+  background-color: var(--green);
+  color: #ffffff;
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-green:not(.btn-sm):not(.btn-lg) {
+  padding: 0.62rem 1.35rem;
+}
+
+.btn-green.btn-lg {
+  padding: 0.82rem 1.85rem;
+  font-size: 0.98rem;
+}
+
+.btn-green:hover,
+.btn-green:focus-visible {
+  background-color: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(27, 75, 63, 0.2);
 }
 
 .btn-outline-green {
-  border: 1px solid var(--green);
+  background-color: transparent;
   color: var(--green);
-  border-radius: 8px;
-  padding: 11px 19px;
+  border: 1px solid #a9c4b3;
+  border-radius: 999px;
   font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-outline-green:hover {
-  background: var(--green);
-  color: #fff;
+.btn-outline-green:not(.btn-sm):not(.btn-lg) {
+  padding: 0.62rem 1.25rem;
 }
 
-/* Hero Section */
-.hero {
-  padding: clamp(48px, 7vw, 90px) 0;
-  background: linear-gradient(120deg, #f7f7ef 0%, #f2f5ed 55%, #e9f0e5 100%);
-  overflow: hidden;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 750;
-  letter-spacing: 1.8px;
-  color: #6b896e;
-  text-transform: uppercase;
-}
-
-.hero h1 {
-  font-size: clamp(2.25rem, 5.2vw, 5rem);
-  line-height: 1.06;
-  letter-spacing: clamp(-3px, -0.25vw, -1px);
-  font-weight: 700;
-  color: #203c2e;
-  margin: 18px 0;
-}
-
-.hero h1 em,
-h2 em {
-  font-family: Georgia, serif;
-  font-weight: 500;
-  color: #78916c;
-}
-
-.hero-copy {
-  font-size: clamp(1rem, 1.3vw, 1.12rem);
-  line-height: 1.75;
-  color: #68766d;
-  max-width: 510px;
-}
-
-.hero-art {
-  position: relative;
-  padding: 0 14px 20px 20px;
-}
-
-.hero-art::before {
-  content: "";
-  position: absolute;
-  inset: 32px 0 0 48px;
-  border-radius: 48% 48% 12px 12px;
-  background: #dce8d7;
-}
-
-.hero-art img {
-  position: relative;
-  width: 100%;
-  height: 480px;
-  object-fit: cover;
-  border-radius: 48% 48% 12px 12px;
-  box-shadow: 0 24px 60px #263d2c24;
-}
-
-.floating-note {
-  position: absolute;
-  bottom: 0;
-  left: -12px;
-  max-width: calc(100% - 16px);
-  background: #fff;
-  padding: 16px 18px;
-  border-radius: 12px;
-  box-shadow: 0 12px 35px #263d2c1c;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.note-icon,
-.service-icon {
-  width: 45px;
-  height: 45px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: #edf3e9;
-  display: grid;
-  place-items: center;
+.btn-outline-green:hover,
+.btn-outline-green:focus-visible {
+  background-color: var(--soft-bg);
+  border-color: var(--green);
   color: var(--green);
-  font-size: 1.3rem;
 }
 
-.floating-note strong,
-.floating-note small {
-  display: block;
+.btn-light-pill {
+  background-color: #ffffff;
+  color: var(--green);
+  border: 1px solid rgba(27, 75, 63, 0.14);
+  border-radius: 999px;
+  padding: 0.82rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  box-shadow: 0 6px 18px rgba(27, 75, 63, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.floating-note small {
-  color: var(--muted);
-  margin-top: 3px;
-}
-
-.trust-line {
-  display: flex;
-  gap: 14px 22px;
-  flex-wrap: wrap;
-  color: #637568;
-  font-size: 0.87rem;
-}
-
-.trust-line i {
-  color: #6f946b;
-  margin-right: 5px;
-}
-
-/* Sections & Services */
-.section-pad {
-  padding: clamp(52px, 6.5vw, 82px) 0;
-}
-
-.narrow {
-  max-width: 720px;
-}
-
-.narrow h2,
-.services h2,
-.cta h2 {
-  font-size: clamp(1.7rem, 3.4vw, 3rem);
-  letter-spacing: -1px;
-  margin: 14px 0;
+.btn-light-pill:hover {
+  background-color: #f6fbf5;
+  color: var(--green);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(27, 75, 63, 0.14);
 }
 
 .muted {
   color: var(--muted);
-  line-height: 1.75;
-}
-
-.services {
-  background: #fafbf8;
-}
-
-.service-card {
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 28px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px #263d2c12;
-}
-
-.service-card h3 {
-  font-size: 1.2rem;
-  margin: 20px 0 10px;
-}
-
-.service-card p {
-  color: var(--muted);
   line-height: 1.7;
-  margin: 0;
 }
 
 .text-link {
   color: var(--green);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .text-link:hover {
+  color: var(--green-dark);
   text-decoration: underline;
 }
 
-/* CTA & Footer */
-.cta {
-  background: var(--green);
-  color: #fff;
-}
-
-.cta .eyebrow {
-  color: #c3d6b9;
-}
-
-.cta h2 {
-  margin-bottom: 0;
-  color: #fff;
-}
-
-footer {
-  padding: 28px 0;
-  background: #f7f8f4;
-  color: #78857c;
-  font-size: 0.85rem;
-}
-
-footer .navbar-brand {
-  font-size: 1.2rem;
-}
-
-/* Auth & Forms */
-.auth-bg {
-  background: #f6f7f2;
-  min-height: 100vh;
-}
-
-.auth-wrap {
-  padding: 40px 16px 64px;
-  display: flex;
-  justify-content: center;
-}
-
-.auth-card,
-.form-panel {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 38px;
-  box-shadow: 0 15px 45px #263d2c0b;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 480px;
-}
-
-.auth-card h1,
-.form-heading h1 {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  letter-spacing: -0.8px;
-  margin: 12px 0;
-}
-
-.form-control,
-.form-select {
-  padding: 12px 13px;
-  font-size: 16px; /* Prevents auto-zoom on iOS Safari */
-  border-color: #dfe5dd;
-  border-radius: 8px;
-}
-
-.form-control:focus,
-.form-select:focus {
-  border-color: #789b7d;
-  box-shadow: 0 0 0 0.2rem #789b7d24;
-}
-
-.form-label {
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-
-.auth-card a {
-  color: var(--green);
-  font-weight: 650;
-}
-
-.form-wrap {
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 0 16px 60px;
-}
-
-.form-heading {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.form-panel {
-  padding: 34px;
+.form-check-input {
+  border-color: #9ab4a2;
 }
 
 .form-check-input:checked {
@@ -379,96 +253,711 @@ footer .navbar-brand {
   border-color: var(--green);
 }
 
-/* Tablet & Below (<= 991px) */
-@media (max-width: 991px) {
-  .navbar-collapse {
-    padding-top: 14px;
-  }
-
-  .navbar-nav {
-    gap: 10px;
-    align-items: flex-start !important;
-  }
-
-  .navbar-nav .btn {
-    width: 100%;
-    text-align: center;
-    margin-left: 0 !important;
-  }
-
-  .hero-art {
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 0 10px 18px 14px;
-  }
-
-  .hero-art img {
-    height: 380px;
-  }
+.form-check-input:focus {
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 0.2rem rgba(27, 75, 63, 0.14);
 }
 
-/* Mobile (<= 767px) */
-@media (max-width: 767px) {
-  .hero-art::before {
-    inset: 22px 0 0 24px;
-  }
-
-  .hero-art img {
-    height: 320px;
-  }
-
-  .floating-note {
-    left: 0;
-    padding: 13px 15px;
-  }
-
-  .service-card {
-    padding: 22px;
-  }
-
-  .auth-card {
-    padding: 26px 20px;
-  }
-
-  .form-panel {
-    padding: 22px 16px;
-  }
-
-  footer .container {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px !important;
-  }
+/* =========================================================
+   Homepage (.ayur-*)
+   ========================================================= */
+.ayur-page h1,
+.ayur-page h2 {
+  font-family: "Fraunces", Georgia, serif;
 }
 
-/* Small Phones (<= 575px) */
-@media (max-width: 575px) {
-  .hero .btn-lg,
-  .cta .btn-lg {
-    width: 100%;
-    text-align: center;
+.ayur-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 6.5rem;
+  background: linear-gradient(125deg, #f3faf0 0%, #e1f1dc 52%, #c5e3c2 100%);
+}
+
+.ayur-ribbon {
+  position: absolute;
+  top: -20%;
+  width: 240px;
+  height: 150%;
+  transform: rotate(24deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ayur-ribbon-1 {
+  right: 26%;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.ayur-ribbon-2 {
+  right: 6%;
+  width: 150px;
+  background: rgba(47, 107, 90, 0.07);
+}
+
+.ayur-hero .container {
+  z-index: 1;
+}
+
+.ayur-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(27, 75, 63, 0.12);
+  color: var(--green);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.ayur-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 1.15rem;
+}
+
+.ayur-hero-title em,
+.ayur-heading em {
+  color: var(--green);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.ayur-hero-copy {
+  color: #365045;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  max-width: 470px;
+}
+
+.ayur-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  color: #2f4d41;
+  font-size: 0.89rem;
+  font-weight: 500;
+}
+
+.ayur-trust i {
+  color: var(--green);
+  margin-right: 0.3rem;
+}
+
+/* Arch-framed Hero Visual */
+.ayur-arch-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  padding: 10px;
+}
+
+.ayur-arch-outline {
+  position: absolute;
+  inset: 0;
+  border-radius: 195px 195px 32px 32px;
+  border: 2px solid rgba(27, 75, 63, 0.24);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ayur-arch-frame {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  border-radius: 185px 185px 22px 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #f7fcf5 0%, #c4e0be 100%);
+  box-shadow: 0 24px 48px rgba(27, 75, 63, 0.18);
+  z-index: 1;
+}
+
+.ayur-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ayur-float-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(27, 75, 63, 0.1);
+  border-radius: 16px;
+  padding: 0.7rem 0.95rem;
+  box-shadow: 0 14px 30px rgba(27, 75, 63, 0.14);
+}
+
+.ayur-float-bottom {
+  bottom: 24px;
+  left: -22px;
+}
+
+.ayur-float-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--soft-bg);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.ayur-float-card strong {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.ayur-float-card small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.ayur-float-chip {
+  position: absolute;
+  top: 26px;
+  right: -14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  background: var(--green);
+  color: #f8fcf6;
+  font-size: 0.76rem;
+  font-weight: 600;
+  box-shadow: 0 10px 20px rgba(27, 75, 63, 0.24);
+}
+
+.ayur-float-chip i {
+  color: var(--gold);
+}
+
+/* Quick-Action Strip */
+.ayur-strip-section {
+  position: relative;
+  z-index: 3;
+  margin-top: -3.2rem;
+}
+
+.ayur-strip {
+  background: linear-gradient(100deg, var(--green) 0%, var(--green-mid) 100%);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(27, 75, 63, 0.18);
+}
+
+.ayur-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.35rem 1.25rem;
+  text-decoration: none;
+  color: #ffffff;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background-color 0.2s ease;
+}
+
+.ayur-strip-item:last-child {
+  border-right: none;
+}
+
+.ayur-strip-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.ayur-strip-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.ayur-strip-item strong {
+  display: block;
+  font-size: 0.89rem;
+  line-height: 1.25;
+}
+
+.ayur-strip-item small {
+  display: block;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Content Sections */
+.ayur-section {
+  padding: 4.75rem 0;
+}
+
+.ayur-section-tint {
+  background: #f1f7ef;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ayur-narrow {
+  max-width: 680px;
+}
+
+.ayur-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+}
+
+.ayur-heading {
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.ayur-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.85rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ayur-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(27, 75, 63, 0.09);
+}
+
+.ayur-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--soft-bg);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.ayur-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+
+.ayur-card p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.ayur-step {
+  padding: 1.5rem 1.25rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  height: 100%;
+}
+
+.ayur-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--soft-bg);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-bottom: 0.9rem;
+}
+
+.ayur-step h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.ayur-step p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.ayur-cta {
+  padding: 2.75rem 2.5rem;
+  border-radius: 22px;
+  background: linear-gradient(120deg, var(--green) 0%, #266050 100%);
+  color: #ffffff;
+}
+
+.ayur-cta-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 0.4rem;
+}
+
+.ayur-cta h2 {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  color: #ffffff;
+}
+
+.ayur-footer {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Consultation Page (.auth-bg / .form-panel)
+   ========================================================= */
+.auth-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(197, 227, 194, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(215, 236, 207, 0.65) 0%, transparent 48%),
+    linear-gradient(135deg, #f5faf2 0%, #eaf4e6 50%, #fafaf6 100%);
+}
+
+.form-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.form-heading {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+
+.form-heading .eyebrow {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(27, 75, 63, 0.14);
+  color: var(--green);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.form-heading h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.95rem, 4vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.65rem;
+}
+
+.form-panel {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 20px;
+  padding: 2.35rem 2.25rem;
+  box-shadow: 0 22px 48px rgba(27, 75, 63, 0.08);
+}
+
+.form-panel .alert,
+.signin-box .alert {
+  border-radius: 12px;
+  font-size: 0.93rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-panel .alert-success,
+.signin-box .alert-success {
+  background: #edf7ed;
+  border: 1px solid #b9dec0;
+  color: #184e32;
+}
+
+.form-panel .alert-danger,
+.signin-box .alert-danger {
+  background: #fdf0ee;
+  border: 1px solid #f0c2bc;
+  color: #842b23;
+}
+
+/* Scoped inputs so admin.html's compact -sm filter inputs stay untouched */
+.form-panel .form-label,
+.signin-box .form-label {
+  color: #213d34;
+  font-weight: 600;
+  font-size: 0.89rem;
+  margin-bottom: 0.42rem;
+}
+
+.form-panel .form-control,
+.form-panel .form-select,
+.signin-box .form-control,
+.signin-box .form-select {
+  background-color: #fbfdf9;
+  border: 1px solid #cfded2;
+  border-radius: 12px;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-panel textarea.form-control {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.form-panel .form-control::placeholder,
+.signin-box .form-control::placeholder {
+  color: #879a91;
+}
+
+.form-panel .form-control:focus,
+.form-panel .form-select:focus,
+.signin-box .form-control:focus,
+.signin-box .form-select:focus {
+  background-color: #ffffff;
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 0.22rem rgba(27, 75, 63, 0.14);
+}
+
+.form-panel input[type="file"].form-control {
+  padding: 0.45rem 0.65rem;
+}
+
+.form-panel input[type="file"].form-control::file-selector-button {
+  background: var(--soft-bg);
+  color: var(--green);
+  border: 1px solid #c5dcc8;
+  border-radius: 8px;
+  padding: 0.42rem 0.9rem;
+  margin-right: 0.85rem;
+  font-weight: 600;
+  font-size: 0.87rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.form-panel input[type="file"].form-control::file-selector-button:hover {
+  background: #dcecd7;
+  border-color: var(--green);
+}
+
+.form-panel .form-text {
+  color: #657970;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.form-panel .form-check-input {
+  width: 1.12rem;
+  height: 1.12rem;
+  border: 1.5px solid #9ab4a2;
+  cursor: pointer;
+}
+
+.form-panel .form-check-label {
+  color: #3f554b;
+  line-height: 1.5;
+  padding-left: 0.2rem;
+  cursor: pointer;
+}
+
+/* =========================================================
+   Split Sign In / Sign Up Layout
+   ========================================================= */
+.signin-shell {
+  min-height: calc(100vh - 73px); /* exact match to 73px navbar */
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.signin-side {
+  background:
+    linear-gradient(155deg, rgba(27, 75, 63, 0.88), rgba(20, 58, 49, 0.95)),
+    url("https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80")
+      center / cover no-repeat;
+  color: #f4f8f3;
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.signin-side h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.95rem, 3vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+  max-width: 420px;
+}
+
+.signin-side p {
+  color: rgba(244, 248, 243, 0.82);
+  max-width: 400px;
+  line-height: 1.7;
+}
+
+.clinic-meta {
+  border-top: 1px solid rgba(200, 148, 70, 0.42);
+  padding-top: 20px;
+  font-size: 0.88rem;
+  color: rgba(244, 248, 243, 0.82);
+}
+
+.signin-main {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(215, 236, 207, 0.45) 0%, transparent 45%),
+    var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.signin-box {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 20px;
+  padding: 36px 34px;
+  box-shadow: 0 20px 44px rgba(27, 75, 63, 0.08);
+}
+
+.signin-box h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+}
+
+/* =========================================================
+   Responsive Adjustments
+   ========================================================= */
+@media (max-width: 991.98px) {
+  .ayur-hero {
+    padding: 3.25rem 0 4.5rem;
   }
 
-  .hero-art {
-    padding: 0;
+  .ayur-arch-frame {
+    height: 360px;
   }
 
-  .hero-art::before {
+  .ayur-float-bottom {
+    left: 6px;
+    bottom: 14px;
+  }
+
+  .ayur-float-chip {
+    right: 6px;
+    top: 14px;
+  }
+
+  .ayur-strip-section {
+    margin-top: -1.75rem;
+  }
+
+  .ayur-strip-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .ayur-strip-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .ayur-strip-item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  .signin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-side {
     display: none;
   }
 
-  .hero-art img {
-    height: 260px;
+  .signin-main {
+    padding: 32px 16px;
+  }
+
+  .signin-box {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .form-wrap {
+    padding: 2rem 0.9rem 3rem;
+  }
+
+  .form-panel {
+    padding: 1.5rem 1.25rem;
     border-radius: 16px;
   }
 
-  .floating-note {
-    position: static;
-    margin-top: 14px;
-    max-width: 100%;
+  .btn-green.btn-lg {
+    padding: 0.78rem 1.25rem;
+    font-size: 0.95rem;
   }
 
-  .form-wrap {
-    margin: 24px auto;
+  .ayur-strip-item {
+    padding: 1rem 0.85rem;
+    gap: 0.6rem;
+  }
+
+  .ayur-strip-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .ayur-cta {
+    padding: 2rem 1.4rem;
   }
 }

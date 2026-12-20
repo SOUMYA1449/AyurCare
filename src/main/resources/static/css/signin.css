@@ -1,51 +1,68 @@
 :root {
-  --green: #244f3d;
-  --ink: #20352b;
-  --muted: #718077;
-  --line: #e5e9e2;
+  --green: #1b4b3f;
+  --green-dark: #143a31;
+  --green-mid: #2f6b5a;
+  --soft-bg: #eef7ec;
+  --cream: #fafaf6;
+  --gold: #c89446;
+  --ink: #1a2923;
+  --muted: #52665e;
+  --line: #dce7de;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: var(--cream);
   margin: 0;
 }
 
 /* Navbar */
 .navbar {
-  background: rgba(255, 255, 255, 0.96);
-  padding: 17px 0;
-  border-bottom: 1px solid #edf0ea;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .navbar-brand {
-  font-size: 1.45rem;
-  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 600;
   color: var(--green) !important;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.3px;
 }
 
 .brand-mark {
   display: inline-grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #e8efe5;
-  color: var(--green);
-  font-size: 18px;
-  margin-right: 5px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--green);
+  color: #f4fbf6;
+  font-size: 16px;
 }
 
 .nav-link {
   font-size: 0.94rem;
-  font-weight: 550;
-  color: #405349;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--green);
 }
 
 /* Buttons & Inputs */
@@ -53,45 +70,83 @@ body {
   background: var(--green);
   color: #fff;
   border: 1px solid var(--green);
-  border-radius: 8px;
-  padding: 11px 19px;
+  border-radius: 999px;
   font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-green:hover {
-  background: #183c2d;
+.btn-green:not(.btn-sm):not(.btn-lg) {
+  padding: 11px 22px;
+}
+
+.btn-green:hover,
+.btn-green:focus-visible {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
   color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(27, 75, 63, 0.2);
+}
+
+.btn-outline-green {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid #a9c4b3;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-outline-green:hover,
+.btn-outline-green:focus-visible {
+  background: var(--soft-bg);
+  border-color: var(--green);
+  color: var(--green);
 }
 
 .muted {
   color: var(--muted);
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .text-link {
   color: var(--green);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .text-link:hover {
+  color: var(--green-dark);
   text-decoration: underline;
 }
 
 .form-control {
-  padding: 12px 13px;
-  border-color: #dfe5dd;
-  border-radius: 8px;
+  background-color: #fbfdf9;
+  padding: 12px 14px;
+  border-color: #cfded2;
+  border-radius: 10px;
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: #879a91;
 }
 
 .form-control:focus {
-  border-color: #789b7d;
-  box-shadow: 0 0 0 0.2rem #789b7d24;
+  background-color: #fff;
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 0.22rem rgba(27, 75, 63, 0.14);
 }
 
 .form-label {
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: #213d34;
+}
+
+.form-check-input {
+  border-color: #9ab4a2;
 }
 
 .form-check-input:checked {
@@ -99,18 +154,23 @@ body {
   border-color: var(--green);
 }
 
+.form-check-input:focus {
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 0.2rem rgba(27, 75, 63, 0.14);
+}
+
 /* Split Sign In Layout */
 .signin-shell {
-  min-height: calc(100vh - 76px);
+  min-height: calc(100vh - 72px);
   display: grid;
   grid-template-columns: 1.05fr 1fr;
 }
 
 .signin-side {
   background:
-    linear-gradient(160deg, rgba(36, 79, 61, 0.92), rgba(24, 54, 42, 0.96)),
+    linear-gradient(155deg, rgba(27, 75, 63, 0.88), rgba(20, 58, 49, 0.95)),
     url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
-  color: #f4f6f1;
+  color: #f4f8f3;
   padding: 64px 56px;
   display: flex;
   flex-direction: column;
@@ -118,28 +178,31 @@ body {
 }
 
 .signin-side h2 {
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.8px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.95rem, 3vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.4px;
   font-weight: 600;
   max-width: 420px;
 }
 
 .signin-side p {
-  color: rgba(244, 246, 241, 0.8);
+  color: rgba(244, 248, 243, 0.82);
   max-width: 400px;
   line-height: 1.7;
 }
 
 .clinic-meta {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(200, 148, 70, 0.4);
   padding-top: 20px;
   font-size: 0.88rem;
-  color: rgba(244, 246, 241, 0.78);
+  color: rgba(244, 248, 243, 0.8);
 }
 
 .signin-main {
-  background: #f9faf7;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(215, 236, 207, 0.45) 0%, transparent 45%),
+    var(--cream);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -148,13 +211,20 @@ body {
 
 .signin-box {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 20px;
+  padding: 36px 34px;
+  box-shadow: 0 20px 44px rgba(27, 75, 63, 0.08);
 }
 
 .signin-box h1 {
+  font-family: "Fraunces", Georgia, serif;
   font-size: 1.85rem;
-  font-weight: 700;
-  letter-spacing: -0.6px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
   margin-bottom: 6px;
 }
 
@@ -165,5 +235,14 @@ body {
 
   .signin-side {
     display: none;
+  }
+
+  .signin-main {
+    padding: 32px 16px;
+  }
+
+  .signin-box {
+    padding: 28px 22px;
+    border-radius: 16px;
   }
 }

@@ -3,46 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Patient Sign In | AyurCare</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/css/signin.css" rel="stylesheet">
+  <title>Sign In | AyurCare</title>
+  <th:block th:replace="~{fragments/brand :: headLinks}"></th:block>
 </head>
 <body>
 
-  <nav class="navbar">
+  <nav class="navbar navbar-expand-lg navbar-light ayur-global-nav sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="/">
-        <span class="brand-mark">✦</span> AyurCare
-      </a>
-      <a class="nav-link" href="/">
-        <i class="bi bi-arrow-left me-1"></i> Back to home
-      </a>
+      <a th:replace="~{fragments/brand :: logo('/')}"></a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button"
+              data-bs-toggle="collapse" data-bs-target="#signinNav"
+              aria-controls="signinNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="signinNav" class="collapse navbar-collapse">
+        <div class="ms-auto d-flex flex-wrap gap-2 gap-lg-3 align-items-center mt-3 mt-lg-0">
+          <a class="nav-link px-1" href="/">Home</a>
+          <a class="btn btn-outline-green btn-sm text-nowrap" href="/signup">Register</a>
+          <a class="btn btn-green btn-sm text-nowrap" href="/consult.html">
+            Consult <i class="bi bi-arrow-up-right ms-1"></i>
+          </a>
+        </div>
+      </div>
     </div>
   </nav>
 
   <main class="signin-shell">
-    <aside class="signin-side">
+    <section class="signin-side">
       <div>
-        <span class="badge rounded-pill text-bg-light text-dark fw-semibold px-3 py-2 mb-4">
-          Patient Portal
-        </span>
-        <h2>Your consultations, prescriptions, and follow-ups in one place.</h2>
+        <h2>Calm, personalised Ayurvedic care starts here.</h2>
         <p class="mt-3">
-          Sign in to book a new Ayurvedic consultation, upload previous lab reports, or check updates from your Vaidya.
+          Sign in to manage your consultations, upload prescriptions, or access the clinic dashboard.
         </p>
       </div>
-
-      <div class="clinic-meta d-flex flex-column gap-2">
-        <div><i class="bi bi-clock me-2"></i> Consultation Hours: Mon – Sat, 9:00 AM – 7:00 PM</div>
-        <div><i class="bi bi-shield-check me-2"></i> Your health records are kept strictly confidential.</div>
+      <div class="clinic-meta">
+        Rooted in Ayurveda &bull; Secure patient portal &bull; No account needed for guest consultations
       </div>
-    </aside>
+    </section>
 
     <section class="signin-main">
       <div class="signin-box">
-        <h1>Sign in</h1>
-        <p class="muted mb-4">Enter your registered email and password to continue.</p>
+        <h1>Welcome back</h1>
+        <p class="muted small mb-4">Sign in with your registered email and password.</p>
 
         <div th:if="${successMessage}" th:text="${successMessage}"
              class="alert alert-success d-block" role="alert"></div>
@@ -52,38 +56,31 @@
         <form action="/signin" method="post">
           <div class="mb-3">
             <label for="email" class="form-label">Email address</label>
-            <input id="email" class="form-control" type="email" name="email"
-                   placeholder="name@example.com" required autocomplete="email">
+            <input id="email" name="email" type="email" class="form-control"
+                   placeholder="you@example.com" required>
           </div>
 
           <div class="mb-3">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <label for="password" class="form-label mb-0">Password</label>
-              <a href="/consult.html" class="small text-link">Need help?</a>
-            </div>
-            <input id="password" class="form-control" type="password" name="password"
-                   placeholder="Enter your password" required autocomplete="current-password">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" name="password" type="password" class="form-control"
+                   placeholder="Enter your password" required>
           </div>
 
-          <div class="form-check mb-4">
-            <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
-            <label class="form-check-label small text-muted" for="rememberMe">
-              Keep me signed in on this device
-            </label>
-          </div>
-
-          <button class="btn btn-green w-100" type="submit">Sign in</button>
+          <button type="submit" class="btn btn-green w-100 mt-2">
+            Sign in <i class="bi bi-arrow-right ms-1"></i>
+          </button>
         </form>
 
-        <hr class="my-4 text-muted opacity-25">
-
-        <p class="text-center mb-0 small text-muted">
-          First time visiting AyurCare?
-          <a href="/signup" class="text-link ms-1">Create an account</a>
-        </p>
+        <div class="text-center small muted mt-4">
+          New to AyurCare? <a class="text-link" href="/signup">Create an account</a>
+        </div>
+        <div class="text-center small mt-2">
+          <a class="text-link" href="/consult.html">Continue to consultation as guest</a>
+        </div>
       </div>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

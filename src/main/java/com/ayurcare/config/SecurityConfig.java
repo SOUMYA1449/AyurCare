@@ -3,6 +3,7 @@ package com.ayurcare.config;
 import com.ayurcare.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -65,11 +66,11 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/", "/index.html", "/css/**", "/images/**", "/favicon.ico",
                     "/signin", "/signup", "/signout",
-                    "/signin.html", "/signup.html", "/error"
+                    "/signin.html", "/signup.html",
+                    "/consult.html", "/consult", "/error"
                 ).permitAll()
-                .requestMatchers("/admin/**").hasRole("ADMIN")
-                .requestMatchers("/consult.html", "/consult", "/api/consultations/**")
-                .authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/consultations").permitAll()
+                .requestMatchers("/admin", "/admin/**", "/api/consultations/**").hasRole("ADMIN")
                 .anyRequest().permitAll()
             )
             .exceptionHandling(e -> e

@@ -1,0 +1,271 @@
+/* =========================================================
+   AyurCare Consultation Page (matches .ayur-* sage palette)
+   ========================================================= */
+.auth-bg {
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: #1a2923;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(197, 227, 194, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(215, 236, 207, 0.65) 0%, transparent 48%),
+    linear-gradient(135deg, #f5faf2 0%, #eaf4e6 50%, #fafaf6 100%);
+}
+
+/* Navbar inside auth/consult pages */
+.auth-bg .navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #dce7de;
+  padding: 0.85rem 0;
+}
+
+.auth-bg .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #1b4b3f;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #1b4b3f;
+  color: #f4fbf6;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.auth-bg .nav-link {
+  color: #52665e;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+
+.auth-bg .nav-link:hover {
+  color: #1b4b3f;
+}
+
+/* Page wrapper & heading */
+.form-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.form-heading {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+
+.form-heading .eyebrow {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(27, 75, 63, 0.14);
+  color: #1b4b3f;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.form-heading h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.95rem, 4vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #1a2923;
+  margin-bottom: 0.65rem;
+}
+
+.muted {
+  color: #52665e;
+  line-height: 1.65;
+}
+
+/* Main form card */
+.form-panel {
+  background: #ffffff;
+  border: 1px solid #dce7de;
+  border-top: 4px solid #1b4b3f;
+  border-radius: 20px;
+  padding: 2.35rem 2.25rem;
+  box-shadow: 0 22px 48px rgba(27, 75, 63, 0.08);
+}
+
+/* Alerts */
+.form-panel .alert {
+  border-radius: 12px;
+  font-size: 0.93rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-panel .alert-success {
+  background: #edf7ed;
+  border: 1px solid #b9dec0;
+  color: #184e32;
+}
+
+.form-panel .alert-danger {
+  background: #fdf0ee;
+  border: 1px solid #f0c2bc;
+  color: #842b23;
+}
+
+/* Inputs, labels & select */
+.form-panel .form-label {
+  color: #213d34;
+  font-weight: 600;
+  font-size: 0.89rem;
+  margin-bottom: 0.42rem;
+}
+
+.form-panel .form-control,
+.form-panel .form-select {
+  background-color: #fbfdf9;
+  border: 1px solid #cfded2;
+  border-radius: 12px;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.95rem;
+  color: #1a2923;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-panel textarea.form-control {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.form-panel .form-control::placeholder {
+  color: #879a91;
+}
+
+.form-panel .form-control:focus,
+.form-panel .form-select:focus {
+  background-color: #ffffff;
+  border-color: #2f6b5a;
+  box-shadow: 0 0 0 0.22rem rgba(27, 75, 63, 0.14);
+}
+
+/* File upload field */
+.form-panel input[type="file"].form-control {
+  padding: 0.45rem 0.65rem;
+}
+
+.form-panel input[type="file"].form-control::file-selector-button {
+  background: #eef7ec;
+  color: #1b4b3f;
+  border: 1px solid #c5dcc8;
+  border-radius: 8px;
+  padding: 0.42rem 0.9rem;
+  margin-right: 0.85rem;
+  font-weight: 600;
+  font-size: 0.87rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.form-panel input[type="file"].form-control::file-selector-button:hover {
+  background: #dcecd7;
+  border-color: #1b4b3f;
+}
+
+.form-panel .form-text {
+  color: #657970;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+/* Consent checkbox */
+.form-panel .form-check-input {
+  width: 1.12rem;
+  height: 1.12rem;
+  border: 1.5px solid #9ab4a2;
+  cursor: pointer;
+}
+
+.form-panel .form-check-input:checked {
+  background-color: #1b4b3f;
+  border-color: #1b4b3f;
+}
+
+.form-panel .form-check-input:focus {
+  border-color: #2f6b5a;
+  box-shadow: 0 0 0 0.2rem rgba(27, 75, 63, 0.14);
+}
+
+.form-panel .form-check-label {
+  color: #3f554b;
+  line-height: 1.5;
+  padding-left: 0.2rem;
+  cursor: pointer;
+}
+
+/* Shared green buttons (used in consult.html & admin.html) */
+.btn-green {
+  background-color: #1b4b3f;
+  color: #ffffff;
+  border: 1px solid #1b4b3f;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-green.btn-lg {
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+}
+
+.btn-green:hover,
+.btn-green:focus-visible {
+  background-color: #143a31;
+  border-color: #143a31;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(27, 75, 63, 0.2);
+}
+
+.btn-outline-green {
+  background-color: transparent;
+  color: #1b4b3f;
+  border: 1px solid #a9c4b3;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-green:hover,
+.btn-outline-green:focus-visible {
+  background-color: #eef7ec;
+  border-color: #1b4b3f;
+  color: #1b4b3f;
+}
+
+/* Mobile spacing */
+@media (max-width: 575.98px) {
+  .form-wrap {
+    padding: 2rem 0.9rem 3rem;
+  }
+
+  .form-panel {
+    padding: 1.5rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .btn-green.btn-lg {
+    padding: 0.78rem 1.25rem;
+    font-size: 0.95rem;
+  }
+}
