@@ -9,7 +9,7 @@ public interface ConsultationRepository extends JpaRepository<Consultation, Long
 	List<Consultation> findByUserOrderBySubmittedAtDesc(User user);
 
 
-	@Query("SELECT c FROM Consultation c JOIN FETCH c.user ORDER BY c.submittedAt DESC")
+	@Query("SELECT c FROM Consultation c LEFT JOIN FETCH c.user ORDER BY c.submittedAt DESC")
 	List<Consultation> findAllWithUserOrderBySubmittedAtDesc();
 
 	long countByUser(User user);

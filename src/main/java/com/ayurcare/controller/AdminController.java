@@ -65,14 +65,16 @@ public class AdminController {
                 .sorted(Comparator.comparing(User::getId).reversed())
                 .toList();
 
-        // Count consultations per user without issuing extra queries
+        // Count consultations per user without issuing extra queries (skip guests)
         Map<Long, Long> userConsultCounts = new HashMap<>();
         long pendingCount = 0;
         long contactedCount = 0;
         long completedCount = 0;
 
         for (Consultation c : allConsultations) {
-            userConsultCounts.merge(c.getUser().getId(), 1L, Long::sum);
+            if (c.getUser() != null) {
+                userConsultCounts.merge(c.getUser().getId(), 1L, Long::sum);
+            }
             String st = c.getStatus() == null ? "PENDING" : c.getStatus().toUpperCase(Locale.ROOT);
             switch (st) {
                 case "COMPLETED" -> completedCount++;
@@ -93,7 +95,7 @@ public class AdminController {
                     return contains(c.getPatientName(), query)
                             || contains(c.getPatientPhone(), query)
                             || contains(c.getConcern(), query)
-                            || contains(c.getUser().getEmail(), query);
+                            || (c.getUser() != null && contains(c.getUser().getEmail(), query));
                 })
                 .toList();
 
