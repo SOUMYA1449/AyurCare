@@ -1,5 +1,5 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <body>
 
@@ -21,6 +21,72 @@
 		</span>
 		<span class="ayur-brand-text">AyurCare</span>
 	</a>
+
+	<nav th:fragment="navbar(active)" class="navbar navbar-expand-lg navbar-light ayur-global-nav sticky-top">
+		<div class="container">
+			<div class="d-flex align-items-center gap-2 flex-shrink-0">
+				<th:block th:if="${active == 'admin'}">
+					<a th:replace="~{fragments/brand :: logo('/admin')}"></a>
+				</th:block>
+				<th:block th:if="${active != 'admin'}">
+					<a th:replace="~{fragments/brand :: logo('/')}"></a>
+				</th:block>
+				<span th:if="${active == 'admin'}" class="badge text-bg-dark">Admin</span>
+			</div>
+
+			<button class="navbar-toggler border-0 shadow-none" type="button"
+					data-bs-toggle="collapse" data-bs-target="#ayurGlobalNav"
+					aria-controls="ayurGlobalNav" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div id="ayurGlobalNav" class="collapse navbar-collapse">
+				<ul th:if="${active != 'admin'}" class="navbar-nav mx-lg-auto gap-lg-2 my-3 my-lg-0">
+					<li class="nav-item">
+						<a class="nav-link" th:classappend="${active == 'home'} ? ' active' : ''" href="/#home">Home</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" th:href="${active == 'home'} ? '#about' : '/#about'">About</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" th:href="${active == 'home'} ? '#services' : '/#services'">Our approach</a>
+					</li>
+				</ul>
+
+				<div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0"
+					 th:classappend="${active == 'admin'} ? 'ms-auto' : ''">
+
+					<th:block th:if="${active != 'admin' and loggedInUserName == null}">
+						<a class="nav-link px-2 text-nowrap"
+						   th:classappend="${active == 'signin'} ? ' active' : ''"
+						   href="/signin">Sign in</a>
+						<a class="btn btn-outline-green btn-sm text-nowrap"
+						   th:classappend="${active == 'signup'} ? ' active' : ''"
+						   href="/signup">Sign up</a>
+					</th:block>
+
+					<th:block th:if="${loggedInUserName != null}">
+						<span class="ayur-user-chip">
+							<i class="bi" th:classappend="${active == 'admin'} ? ' bi-shield-lock me-1' : ' bi-person-circle me-1'"></i>
+							<span th:text="${loggedInUserName}">User</span>
+						</span>
+						<form th:action="@{/signout}" method="post" class="d-inline m-0">
+							<button type="submit" class="btn btn-outline-green btn-sm text-nowrap">
+								<i class="bi bi-box-arrow-right me-1"></i> Sign out
+							</button>
+						</form>
+					</th:block>
+
+					<a th:if="${active != 'admin'}"
+					   class="btn btn-green btn-sm text-nowrap"
+					   th:classappend="${active == 'consult'} ? ' active' : ''"
+					   href="/consult.html">
+						Consult <i class="bi bi-arrow-up-right ms-1"></i>
+					</a>
+				</div>
+			</div>
+		</div>
+	</nav>
 
 </body>
 

@@ -1,248 +1,57 @@
-:root {
-  --green: #1b4b3f;
-  --green-dark: #143a31;
-  --green-mid: #2f6b5a;
-  --soft-bg: #eef7ec;
-  --cream: #fafaf6;
-  --gold: #c89446;
-  --ink: #1a2923;
-  --muted: #52665e;
-  --line: #dce7de;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--ink);
-  background: var(--cream);
-  margin: 0;
-}
-
-/* Navbar */
-.navbar {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.navbar-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.38rem;
-  font-weight: 600;
-  color: var(--green) !important;
-  letter-spacing: -0.3px;
-}
-
-.brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: var(--green);
-  color: #f4fbf6;
-  font-size: 16px;
-}
-
-.nav-link {
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--green);
-}
-
-/* Buttons & Inputs */
-.btn-green {
-  background: var(--green);
-  color: #fff;
-  border: 1px solid var(--green);
-  border-radius: 999px;
-  font-weight: 600;
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-green:not(.btn-sm):not(.btn-lg) {
-  padding: 11px 22px;
-}
-
-.btn-green:hover,
-.btn-green:focus-visible {
-  background: var(--green-dark);
-  border-color: var(--green-dark);
-  color: #fff;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(27, 75, 63, 0.2);
-}
-
-.btn-outline-green {
-  background: transparent;
-  color: var(--green);
-  border: 1px solid #a9c4b3;
-  border-radius: 999px;
-  font-weight: 600;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.btn-outline-green:hover,
-.btn-outline-green:focus-visible {
-  background: var(--soft-bg);
-  border-color: var(--green);
-  color: var(--green);
-}
-
-.muted {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.text-link {
-  color: var(--green);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.text-link:hover {
-  color: var(--green-dark);
-  text-decoration: underline;
-}
-
-.form-control {
-  background-color: #fbfdf9;
-  padding: 12px 14px;
-  border-color: #cfded2;
-  border-radius: 10px;
-  color: var(--ink);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.form-control::placeholder {
-  color: #879a91;
-}
-
-.form-control:focus {
-  background-color: #fff;
-  border-color: var(--green-mid);
-  box-shadow: 0 0 0 0.22rem rgba(27, 75, 63, 0.14);
-}
-
-.form-label {
-  font-size: 0.89rem;
-  font-weight: 600;
-  color: #213d34;
-}
-
-.form-check-input {
-  border-color: #9ab4a2;
-}
-
-.form-check-input:checked {
-  background-color: var(--green);
-  border-color: var(--green);
-}
-
-.form-check-input:focus {
-  border-color: var(--green-mid);
-  box-shadow: 0 0 0 0.2rem rgba(27, 75, 63, 0.14);
-}
-
-/* Split Sign In Layout */
-.signin-shell {
-  min-height: calc(100vh - 72px);
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-}
-
-.signin-side {
-  background:
-    linear-gradient(155deg, rgba(27, 75, 63, 0.88), rgba(20, 58, 49, 0.95)),
-    url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
-  color: #f4f8f3;
-  padding: 64px 56px;
+/* Unified Auth & Form Alerts (Success, Sign-out, Error, Expired) */
+.signin-box .alert,
+.auth-card .alert,
+.form-panel .alert {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.15rem;
 }
 
-.signin-side h2 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: clamp(1.95rem, 3vw, 2.55rem);
-  line-height: 1.18;
-  letter-spacing: -0.4px;
-  font-weight: 600;
-  max-width: 420px;
+.signin-box .alert-dismissible,
+.auth-card .alert-dismissible,
+.form-panel .alert-dismissible {
+  padding-right: 2.6rem;
 }
 
-.signin-side p {
-  color: rgba(244, 248, 243, 0.82);
-  max-width: 400px;
-  line-height: 1.7;
+.signin-box .alert .bi,
+.auth-card .alert .bi,
+.form-panel .alert .bi {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
 }
 
-.clinic-meta {
-  border-top: 1px solid rgba(200, 148, 70, 0.4);
-  padding-top: 20px;
-  font-size: 0.88rem;
-  color: rgba(244, 248, 243, 0.8);
+.signin-box .alert-dismissible .btn-close,
+.auth-card .alert-dismissible .btn-close,
+.form-panel .alert-dismissible .btn-close {
+  padding: 0.95rem 0.85rem;
+  font-size: 0.72rem;
 }
 
-.signin-main {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(215, 236, 207, 0.45) 0%, transparent 45%),
-    var(--cream);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px;
+.signin-box .alert-success,
+.auth-card .alert-success,
+.form-panel .alert-success {
+  background: #edf5ee;
+  border: 1px solid #c3dcc6;
+  color: #1f4b38;
 }
 
-.signin-box {
-  width: 100%;
-  max-width: 440px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--green);
-  border-radius: 20px;
-  padding: 36px 34px;
-  box-shadow: 0 20px 44px rgba(27, 75, 63, 0.08);
+.signin-box .alert-danger,
+.auth-card .alert-danger,
+.form-panel .alert-danger {
+  background: #fdf0ee;
+  border: 1px solid #f0c2bc;
+  color: #842b23;
 }
 
-.signin-box h1 {
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.85rem;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-  margin-bottom: 6px;
-}
-
-@media (max-width: 991px) {
-  .signin-shell {
-    grid-template-columns: 1fr;
-  }
-
-  .signin-side {
-    display: none;
-  }
-
-  .signin-main {
-    padding: 32px 16px;
-  }
-
-  .signin-box {
-    padding: 28px 22px;
-    border-radius: 16px;
-  }
+.signin-box .alert-warning,
+.auth-card .alert-warning,
+.form-panel .alert-warning {
+  background: #fdf6e7;
+  border: 1px solid #edd39c;
+  color: #705012;
 }

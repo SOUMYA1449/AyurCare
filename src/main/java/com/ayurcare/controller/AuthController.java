@@ -2,6 +2,7 @@ package com.ayurcare.controller;
 
 import com.ayurcare.entity.User;
 import com.ayurcare.repository.UserRepository;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -113,13 +114,21 @@ public class AuthController {
 	}
 
 	@PostMapping("/signout")
-	public String signout(HttpServletRequest request, RedirectAttributes redirectAttributes) {
+	public String signout(HttpServletRequest request, HttpServletResponse response) {
 		SecurityContextHolder.clearContext();
 		HttpSession session = request.getSession(false);
 		if (session != null) {
 			session.invalidate();
 		}
-		redirectAttributes.addFlashAttribute("successMessage", "You have been signed out successfully.");
-		return "redirect:/signin";
+
+		String contextPath = request.getContextPath();
+		Cookie cookie = new Cookie("JSESSIONID", "");
+		cookie.setPath((contextPath == null || contextPath.isEmpty()) ? "/" : contextPath);
+		cookie.setHttpOnly(true);
+		cookie.setSecure(request.isSecure());
+		cookie.setMaxAge(0);
+		response.addCookie(cookie);
+
+		return "redirect:/signin?logout=true";
 	}
 }

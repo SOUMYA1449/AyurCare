@@ -104,7 +104,7 @@
   box-shadow: 0 22px 48px rgba(27, 75, 63, 0.08);
 }
 
-/* Alerts */
+/* Alerts (for server-side successMessage & errorMessage) */
 .form-panel .alert {
   border-radius: 12px;
   font-size: 0.93rem;
@@ -130,6 +130,13 @@
   font-weight: 600;
   font-size: 0.89rem;
   margin-bottom: 0.42rem;
+}
+
+/* Red required asterisk */
+.req-star {
+  color: #c0392b;
+  font-weight: 700;
+  margin-left: 2px;
 }
 
 .form-panel .form-control,
@@ -211,6 +218,20 @@
   line-height: 1.5;
   padding-left: 0.2rem;
   cursor: pointer;
+}
+
+/* Pure-CSS red border on missing/invalid fields after interaction or submit */
+.form-panel .form-control:user-invalid,
+.form-panel .form-select:user-invalid,
+.form-panel .form-check-input:user-invalid {
+  border-color: #c0392b;
+}
+
+.form-panel .form-control:user-invalid:focus,
+.form-panel .form-select:user-invalid:focus,
+.form-panel .form-check-input:user-invalid:focus {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 0.2rem rgba(192, 57, 43, 0.14);
 }
 
 /* Shared green buttons (used in consult.html & admin.html) */

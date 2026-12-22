@@ -21,7 +21,7 @@
       <div id="signinNav" class="collapse navbar-collapse">
         <div class="ms-auto d-flex flex-wrap gap-2 gap-lg-3 align-items-center mt-3 mt-lg-0">
           <a class="nav-link px-1" href="/">Home</a>
-          <a class="btn btn-outline-green btn-sm text-nowrap" href="/signup">Register</a>
+          <a class="btn btn-outline-green btn-sm text-nowrap" href="/signup">Sign up</a>
           <a class="btn btn-green btn-sm text-nowrap" href="/consult.html">
             Consult <i class="bi bi-arrow-up-right ms-1"></i>
           </a>
@@ -48,16 +48,39 @@
         <h1>Welcome back</h1>
         <p class="muted small mb-4">Sign in with your registered email and password.</p>
 
-        <div th:if="${successMessage}" th:text="${successMessage}"
-             class="alert alert-success d-block" role="alert"></div>
-        <div th:if="${errorMessage}" th:text="${errorMessage}"
-             class="alert alert-danger d-block" role="alert"></div>
-        <div th:if="${param.expired}" class="alert alert-warning d-block" role="alert">
-          <i class="bi bi-clock-history me-1"></i>
-          Your session expired due to inactivity. Please sign in again.
+        <!-- Success message (e.g., after registration) -->
+        <div th:if="${successMessage}"
+             class="alert alert-success alert-dismissible fade show" role="alert">
+          <i class="bi bi-check-circle-fill me-1"></i>
+          <span th:text="${successMessage}">Success</span>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
 
-        <form action="/signin" method="post">
+        <!-- Sign-out message (?logout or ?signout) -->
+        <div th:if="${param.logout != null or param.signout != null}"
+             class="alert alert-success alert-dismissible fade show" role="alert">
+          <i class="bi bi-box-arrow-right me-1"></i>
+          You have been signed out successfully.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <!-- Login error message -->
+        <div th:if="${errorMessage}"
+             class="alert alert-danger alert-dismissible fade show" role="alert">
+          <i class="bi bi-exclamation-circle-fill me-1"></i>
+          <span th:text="${errorMessage}">Invalid email or password.</span>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <!-- Session timeout message (?expired) -->
+        <div th:if="${param.expired != null}"
+             class="alert alert-warning alert-dismissible fade show" role="alert">
+          <i class="bi bi-clock-history me-1"></i>
+          Your session expired due to inactivity. Please sign in again.
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <form th:action="@{/signin}" method="post">
           <div class="mb-3">
             <label for="email" class="form-label">Email address</label>
             <input id="email" name="email" type="email" class="form-control"

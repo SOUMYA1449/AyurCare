@@ -6,103 +6,46 @@
   <title>AyurCare | Natural wellness, guided care</title>
   <th:block th:replace="~{fragments/brand :: headLinks}"></th:block>
 </head>
-<body class="ayur-page">
+<body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light ayur-global-nav sticky-top">
-    <div class="container">
-      <a th:replace="~{fragments/brand :: logo('/')}"></a>
-
-      <button class="navbar-toggler border-0 shadow-none" type="button"
-              data-bs-toggle="collapse" data-bs-target="#ayurNav"
-              aria-controls="ayurNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div id="ayurNav" class="collapse navbar-collapse">
-        <ul class="navbar-nav mx-lg-auto gap-lg-2 my-3 my-lg-0">
-          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#process">How it works</a></li>
-        </ul>
-
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <th:block th:if="${loggedInUserName == null}">
-            <a class="nav-link ayur-login-link px-2 text-nowrap" href="/signin">Sign in</a>
-            <a class="btn btn-outline-green btn-sm text-nowrap" href="/signup">Register</a>
-          </th:block>
-
-          <th:block th:if="${loggedInUserName != null}">
-            <span class="ayur-user-chip">
-              <i class="bi bi-person-circle me-1"></i>
-              <span th:text="${loggedInUserName}">User</span>
-            </span>
-            <form action="/signout" method="post" class="d-inline m-0">
-              <button type="submit" class="btn btn-outline-green btn-sm text-nowrap">
-                <i class="bi bi-box-arrow-right me-1"></i> Sign out
-              </button>
-            </form>
-          </th:block>
-
-          <a class="btn btn-green btn-sm text-nowrap" href="/consult.html">
-            Consult <i class="bi bi-arrow-up-right ms-1"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </nav>
+  <!-- Shared Global Navbar -->
+  <nav th:replace="~{fragments/brand :: navbar('home')}"></nav>
 
   <!-- Hero Section -->
-  <header class="ayur-hero" id="home">
-    <div class="ayur-ribbon ayur-ribbon-1" aria-hidden="true"></div>
-    <div class="ayur-ribbon ayur-ribbon-2" aria-hidden="true"></div>
-
-    <div class="container position-relative">
+  <header class="hero" id="home">
+    <div class="container">
       <div class="row align-items-center g-5">
-        <div class="col-lg-6 text-center text-lg-start">
-          <span class="ayur-eyebrow">
-            <i class="bi bi-leaf"></i> Rooted in Ayurveda &bull; Guided by Care
+        <div class="col-lg-6">
+          <span class="eyebrow">
+            <i class="bi bi-leaf"></i> ROOTED IN NATURE. GUIDED BY CARE.
           </span>
-          <h1 class="ayur-hero-title">
-            Balanced healing, built around <em>your life.</em>
-          </h1>
-          <p class="ayur-hero-copy mx-auto mx-lg-0">
-            Thoughtful Ayurvedic wellness consultations tailored to your health concerns, daily routine, and prescriptions—all in one calm space.
+          <h1>Find your path to <em>natural</em> wellbeing.</h1>
+          <p class="hero-copy">
+            A thoughtful approach to Ayurvedic wellness, built around your needs, your routine and your journey.
           </p>
-
-          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4">
+          <div class="d-flex flex-wrap gap-3 mt-4">
             <a class="btn btn-green btn-lg" href="/consult.html">
-              Book consultation <i class="bi bi-arrow-up-right ms-1"></i>
+              Book a consultation <i class="bi bi-arrow-up-right"></i>
             </a>
-            <a class="btn btn-light-pill" href="#services">
-              Explore approach
+            <a class="btn btn-outline-green btn-lg" href="#about">
+              Explore AyurCare
             </a>
           </div>
-
-          <div class="ayur-trust mt-4 justify-content-center justify-content-lg-start">
-            <span><i class="bi bi-check-circle-fill"></i> Personalised guidance</span>
-            <span><i class="bi bi-shield-check"></i> Secure prescription uploads</span>
+          <div class="trust-line mt-5">
+            <span><i class="bi bi-check-circle-fill"></i> Personalised attention</span>
+            <span><i class="bi bi-check-circle-fill"></i> Patient-first approach</span>
           </div>
         </div>
 
-        <div class="col-lg-6 d-flex justify-content-center justify-content-lg-end">
-          <div class="ayur-arch-wrap">
-            <div class="ayur-arch-outline" aria-hidden="true"></div>
-            <div class="ayur-arch-frame">
-              <img src="/images/hero.png" alt="Ayurvedic herbs and holistic wellness">
-            </div>
-
-            <div class="ayur-float-card ayur-float-bottom">
-              <span class="ayur-float-icon"><i class="bi bi-flower1"></i></span>
+        <div class="col-lg-6">
+          <div class="hero-art">
+            <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?auto=format&fit=crop&w=1100&q=85" alt="Peaceful wellness setting">
+            <div class="floating-note">
+              <span class="note-icon"><i class="bi bi-flower1"></i></span>
               <div>
-                <strong>Holistic Care</strong>
-                <small>Tailored to your constitution</small>
+                <strong>Care that considers you</strong>
+                <small>Every wellness journey is personal.</small>
               </div>
-            </div>
-
-            <div class="ayur-float-chip ayur-float-top">
-              <i class="bi bi-stars"></i> Natural wellness
             </div>
           </div>
         </div>
@@ -110,207 +53,107 @@
     </div>
   </header>
 
-  <!-- Quick-Action Strip -->
-  <section class="ayur-strip-section" aria-label="Quick actions">
-    <div class="container">
-      <div class="ayur-strip row g-0">
-        <a class="col-6 col-lg-3 ayur-strip-item" href="/consult.html">
-          <span class="ayur-strip-icon"><i class="bi bi-chat-heart"></i></span>
-          <div>
-            <strong>Online Consultation</strong>
-            <small>Share your concerns</small>
-          </div>
-        </a>
-        <a class="col-6 col-lg-3 ayur-strip-item" href="/consult.html">
-          <span class="ayur-strip-icon"><i class="bi bi-file-earmark-medical"></i></span>
-          <div>
-            <strong>Upload Prescription</strong>
-            <small>Attach reports safely</small>
-          </div>
-        </a>
-        <a class="col-6 col-lg-3 ayur-strip-item" href="/signup">
-          <span class="ayur-strip-icon"><i class="bi bi-person-plus"></i></span>
-          <div>
-            <strong>Patient Registration</strong>
-            <small>Create your account</small>
-          </div>
-        </a>
-        <a class="col-6 col-lg-3 ayur-strip-item" href="#process">
-          <span class="ayur-strip-icon"><i class="bi bi-calendar2-check"></i></span>
-          <div>
-            <strong>Guided Follow-up</strong>
-            <small>Clinic review &amp; plan</small>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- About Section -->
-  <section id="about" class="ayur-section">
-    <div class="container text-center ayur-narrow">
-      <span class="ayur-kicker">Welcome to AyurCare</span>
-      <h2 class="ayur-heading">Wellness begins with <em>understanding.</em></h2>
-      <p class="muted mt-3">
-        We make it simple to share your concerns, attach existing prescriptions, and connect with our care team without the usual back-and-forth.
+  <section id="about" class="section-pad">
+    <div class="container text-center narrow">
+      <span class="eyebrow">WELCOME TO AYURCARE</span>
+      <h2>Wellness begins with <em>understanding.</em></h2>
+      <p class="muted">
+        We make it easier to share your concerns and connect with our care team. Start with a consultation request and let us understand what support you are looking for.
       </p>
     </div>
   </section>
 
   <!-- Services Section -->
-  <section id="services" class="ayur-section ayur-section-tint">
+  <section id="services" class="services section-pad">
     <div class="container">
       <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
         <div>
-          <span class="ayur-kicker">How we can help</span>
-          <h2 class="ayur-heading mb-0">A calmer way to <em>begin care.</em></h2>
+          <span class="eyebrow">HOW WE CAN HELP</span>
+          <h2>A more personal way to <em>begin.</em></h2>
         </div>
-        <a href="/consult.html" class="text-link text-nowrap">
-          Start consultation <i class="bi bi-arrow-up-right"></i>
+        <a href="/consult.html" class="text-link">
+          Start your consultation <i class="bi bi-arrow-up-right"></i>
         </a>
       </div>
 
       <div class="row g-4">
         <div class="col-md-4">
-          <article class="ayur-card h-100">
-            <div class="ayur-card-icon"><i class="bi bi-chat-heart"></i></div>
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-chat-heart"></i></div>
             <h3>Personal consultation</h3>
-            <p>Describe your health goals, symptoms, and daily habits directly to the care team.</p>
+            <p>Tell us about your health concerns and the support you are seeking.</p>
           </article>
         </div>
 
         <div class="col-md-4">
-          <article class="ayur-card h-100">
-            <div class="ayur-card-icon"><i class="bi bi-file-earmark-medical"></i></div>
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-file-earmark-medical"></i></div>
             <h3>Share prescriptions</h3>
-            <p>Upload PDFs or images of current prescriptions and reports with your request.</p>
+            <p>Attach an existing prescription or relevant report for the care team.</p>
           </article>
         </div>
 
         <div class="col-md-4">
-          <article class="ayur-card h-100">
-            <div class="ayur-card-icon"><i class="bi bi-flower2"></i></div>
+          <article class="service-card">
+            <div class="service-icon"><i class="bi bi-flower2"></i></div>
             <h3>Ayurvedic guidance</h3>
-            <p>Receive structured next steps focused on natural balance and sustainable routines.</p>
+            <p>Connect with the clinic to discuss appropriate next steps.</p>
           </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Process Section -->
-  <section id="process" class="ayur-section">
-    <div class="container">
-      <div class="text-center ayur-narrow mb-5">
-        <span class="ayur-kicker">Simple 3-step flow</span>
-        <h2 class="ayur-heading">From request to <em>personal support.</em></h2>
+  <!-- CTA Section -->
+  <section class="cta section-pad">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-4">
+      <div>
+        <span class="eyebrow">YOUR WELLNESS JOURNEY STARTS HERE</span>
+        <h2>Let’s begin with a conversation.</h2>
       </div>
-      <div class="row g-4 text-center">
-        <div class="col-md-4">
-          <div class="ayur-step">
-            <span class="ayur-step-num">01</span>
-            <h4>Submit as guest or member</h4>
-            <p>Register an account to keep history, or go straight to the consultation form.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="ayur-step">
-            <span class="ayur-step-num">02</span>
-            <h4>Share your concern</h4>
-            <p>Describe your symptoms and attach any relevant prescription or lab document.</p>
-          </div>
-        </div>
-        <div class="col-md-4">
-          <div class="ayur-step">
-            <span class="ayur-step-num">03</span>
-            <h4>Connect with our team</h4>
-            <p>Our practitioners review your case reference and guide your next steps.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Banner -->
-  <section class="pb-5">
-    <div class="container">
-      <div class="ayur-cta d-flex justify-content-between align-items-center flex-wrap gap-4">
-        <div>
-          <span class="ayur-cta-kicker">Your wellness journey starts here</span>
-          <h2>Ready to begin with a conversation?</h2>
-        </div>
-        <a href="/consult.html" class="btn btn-light-pill">
-          Start consultation <i class="bi bi-arrow-up-right ms-1"></i>
-        </a>
-      </div>
+      <a href="/consult.html" class="btn btn-light btn-lg">
+       Consult <i class="bi bi-arrow-up-right"></i>
+      </a>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="ayur-footer">
-    <div class="container">
-      <div class="row g-4 g-lg-5 pb-4">
-        <!-- Brand Column -->
-        <div class="col-12 col-lg-4">
-          <a th:replace="~{fragments/brand :: logo('/')}"></a>
-          <p class="ayur-footer-tagline mt-3 mb-3">
-            Thoughtful Ayurvedic wellness consultations tailored to your health concerns, daily routine, and prescriptions.
-          </p>
-          <div class="ayur-footer-hours">
-            <i class="bi bi-clock" aria-hidden="true"></i>
-            <span>Mon &ndash; Sat &bull; 9:00 AM &ndash; 7:00 PM IST</span>
+  <!-- Footer -->
+    <footer class="ayur-footer">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <a th:replace="~{fragments/brand :: logo('/')}"></a>
+            <span class="ayur-footer-divider d-none d-sm-inline" aria-hidden="true"></span>
+            <span class="ayur-footer-tagline">Patient Care &amp; Consultation</span>
+          </div>
+
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <a href="mailto:care@ayurcare.in" class="footer-mail-link">
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <span>care@ayurcare.in</span>
+            </a>
+            <a th:if="${loggedInUserName == null}" href="/signin" class="btn btn-outline-green btn-sm footer-portal-btn">
+              <i class="bi bi-person-lock" aria-hidden="true"></i>
+              <span>Patient Sign in</span>
+            </a>
+            <a th:if="${loggedInUserName != null}" href="/consult.html" class="btn btn-outline-green btn-sm footer-portal-btn">
+              <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+              <span>Consult</span>
+            </a>
           </div>
         </div>
 
-        <!-- Quick Links Column -->
-        <div class="col-12 col-md-4 col-lg-3">
-          <h6 class="ayur-footer-heading">Explore</h6>
-          <ul class="ayur-footer-links list-unstyled mb-0">
-            <li><a href="/">Home</a></li>
-            <li><a href="/consult.html">Book Consultation</a></li>
-            <li><a href="/signin">Sign In</a></li>
-            <li><a href="/signup">Create Account</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact Column -->
-        <div class="col-12 col-md-8 col-lg-5">
-          <h6 class="ayur-footer-heading">Contact Us</h6>
-          <ul class="ayur-footer-contact list-unstyled mb-0">
-            <li>
-              <span class="ayur-footer-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
-              <div>
-                <small>Email</small>
-                <a href="mailto:care@ayurcare.in">care@ayurcare.in</a>
-              </div>
-            </li>
-            <li>
-              <span class="ayur-footer-icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
-              <div>
-                <small>Phone</small>
-                <a href="tel:+919876543210">+91 98765 43210</a>
-              </div>
-            </li>
-            <li>
-              <span class="ayur-footer-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-              <div>
-                <small>Clinic</small>
-                <span>Ghansoli 400710</span>
-              </div>
-            </li>
-          </ul>
+        <div class="ayur-footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span>&copy; 2026 AyurCare. All rights reserved.</span>
+          <span class="ayur-footer-notice">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            Not for emergency use. In an emergency, contact local medical services.
+          </span>
         </div>
       </div>
-
-      <div class="ayur-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 pt-4">
-        <span class="small">&copy; 2026 AyurCare. All rights reserved.</span>
-        <span class="ayur-footer-note">
-          <i class="bi bi-info-circle" aria-hidden="true"></i>
-          This website does not provide emergency medical care.
-        </span>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
